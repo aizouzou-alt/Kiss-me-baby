@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Kiss Me Baby 💋</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    h1 {
+      color: white;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.2s ease;
+    }
+
+    #yes {
+      background-color: #28a745;
+      color: white;
+      position: static;
+      margin-right: 20px;
+    }
+
+    #no {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .buttons {
+      position: relative;
+      height: 200px;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Tu veux m’embrasser ? 😏💋</h1>
+
+  <div class="buttons">
+    <button id="yes">Oui 💚</button>
+    <button id="no">Non ❌</button>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const message = document.getElementById("message");
+
+  // Position initiale du bouton "Non"
+  noBtn.style.top = "100px";
+  noBtn.style.left = "50%";
+
+  // Quand on clique sur NON → il se déplace
+  noBtn.addEventListener("click", () => {
+    const maxX = window.innerWidth - 100;
+    const maxY = window.innerHeight - 100;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+  });
+
+  // Quand on clique sur OUI
+  yesBtn.addEventListener("click", () => {
+    message.innerHTML = "Aww 🥰💋";
+  });
+</script>
+
+</body>
+</html>
